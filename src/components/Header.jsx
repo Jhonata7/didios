@@ -40,10 +40,7 @@ export default function Header({ onCartClick }) {
 
   const menuItems = [
     "Camisetas",
-    "Camisas",
-    "Calças",
-    "Moletons",
-    "Tênis",
+    "Infantil",
   ];
 
   useEffect(() => {

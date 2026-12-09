@@ -43,20 +43,8 @@ export default function Filters({
             Camisetas
           </option>
 
-          <option value="Calças">
-            Calças
-          </option>
-
-          <option value="Jaquetas">
-            Jaquetas
-          </option>
-
-          <option value="Bonés">
-            Bonés
-          </option>
-
-          <option value="Acessórios">
-            Acessórios
+          <option value="Infantil">
+            Infantil
           </option>
 
         </select>

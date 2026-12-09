@@ -56,6 +56,18 @@ export default function FeaturedProducts({
       : featuredProducts;
 
   if (productsToShow.length === 0) {
+    /*
+      Sem busca e sem filtro, não há mais
+      produtos além dos de "Mais Vendidos":
+      esconde a seção em vez de mostrar
+      o estado vazio. O estado vazio só
+      aparece quando a busca ou o filtro
+      não encontrou nada.
+    */
+    if (!search && category === "Todos") {
+      return null;
+    }
+
     return (
       <section
         className="
