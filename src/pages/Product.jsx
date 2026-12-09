@@ -18,6 +18,34 @@ import QuantitySelector from "../components/QuantitySelector";
 import FreightCalculator from "../components/FreightCalculator";
 import RelatedProducts from "../components/RelatedProducts";
 
+/*
+  Acha a foto da cor escolhida pelo nome
+  do arquivo (ex.: "Azul marinho" casa
+  com "...-azul-marinho.jpg"). Ignora
+  acento, espaço e hífen na comparação.
+*/
+function colorSlug(text) {
+  return (text || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/g, "");
+}
+
+function imageForColor(images, color) {
+  const slug = colorSlug(color);
+
+  if (!slug) {
+    return null;
+  }
+
+  return (
+    images.find((image) =>
+      colorSlug(image).includes(slug)
+    ) || null
+  );
+}
+
 export default function Product() {
   const { id } = useParams();
 
@@ -110,6 +138,25 @@ export default function Product() {
       ? product.images
       : [product.image];
 
+  /*
+    A foto da cor escolhida vai para o
+    começo da galeria, então clicar na
+    cor troca a foto grande.
+  */
+  const colorImage = imageForColor(
+    galleryImages,
+    selectedColor
+  );
+
+  const orderedGalleryImages = colorImage
+    ? [
+        colorImage,
+        ...galleryImages.filter(
+          (image) => image !== colorImage
+        ),
+      ]
+    : galleryImages;
+
   return (
     <main
       className="
@@ -142,8 +189,28 @@ export default function Product() {
           "
         >
           <ProductGallery
-            images={galleryImages}
+            key={selectedColor}
+            images={orderedGalleryImages}
           />
+
+          {/*
+            Escolha de cores logo abaixo
+            das fotos, para ver a foto
+            trocar na hora do clique.
+          */}
+          {product.colors?.length > 0 && (
+            <div className="mt-6 sm:mt-8">
+              <ProductColors
+                product={product}
+                selectedColor={
+                  selectedColor
+                }
+                setSelectedColor={
+                  setSelectedColor
+                }
+              />
+            </div>
+          )}
         </section>
 
         {/* INFORMAÇÕES */}
@@ -163,18 +230,6 @@ export default function Product() {
             selectedSize={selectedSize}
             selectedColor={selectedColor}
           />
-
-          {product.colors?.length > 0 && (
-            <ProductColors
-              product={product}
-              selectedColor={
-                selectedColor
-              }
-              setSelectedColor={
-                setSelectedColor
-              }
-            />
-          )}
 
           {product.sizes?.length > 0 && (
             <ProductSizes

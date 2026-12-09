@@ -56,6 +56,24 @@ export default function WhatsAppButton() {
       <MessageCircle
         size={30}
         strokeWidth={2.4}
+        className="absolute"
+      />
+
+      <img
+        src="/images/whatsapp-botao.jpg"
+        alt="WhatsApp"
+        className="
+          relative
+          block
+          h-full
+          w-full
+          rounded-full
+          object-cover
+        "
+        onError={(event) => {
+          event.currentTarget.style.display =
+            "none";
+        }}
       />
 
       {/* PONTO DE ATENDIMENTO */}
