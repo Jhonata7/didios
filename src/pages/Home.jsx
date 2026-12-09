@@ -3,7 +3,6 @@ import { useContext } from "react";
 import Hero from "../components/Hero";
 import SearchBar from "../components/SearchBar";
 import Filters from "../components/Filters";
-import CategorySection from "../components/CategorySection";
 import BestSellers from "../components/BestSellers";
 import FeaturedProducts from "../components/FeaturedProducts";
 import Newsletter from "../components/Newsletter";
@@ -38,8 +37,6 @@ export default function Home() {
           onSelect={setCategory}
         />
       </section>
-
-      <CategorySection />
 
       <BestSellers
         search={search}
