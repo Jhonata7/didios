@@ -56,6 +56,52 @@ const products = [
   },
 
   {
+    id: 12,
+    name: "Camiseta Casual Feminina",
+    description:
+      "Camiseta casual feminina em algodão, com modelagem confortável, toque macio e caimento perfeito para o dia a dia. Uma peça essencial e versátil — do culto ao passeio — com a elegância discreta de quem veste propósito.",
+    category: "Camisetas",
+    price: 45.0,
+    stock: 20,
+    badge: "Lançamento",
+    image: "/images/camiseta-casual-feminina-branco.jpg",
+    images: [
+      "/images/camiseta-casual-feminina-branco.jpg",
+      "/images/camiseta-casual-feminina-marrom.jpg",
+      "/images/camiseta-casual-feminina-azul-marinho.jpg",
+      "/images/camiseta-casual-feminina-preta.jpg",
+      "/images/camiseta-casual-feminina-vermelho.jpg",
+      "/images/camiseta-casual-feminina-offwhite.jpg",
+      "/images/camiseta-casual-feminina-amarelo.jpg"
+    ],
+    colors: [
+      "Marrom",
+      "Branco",
+      "Azul marinho",
+      "Preta",
+      "Vermelho",
+      "Off white",
+      "Amarelo"
+    ],
+    sizes: ["P", "M", "G", "GG"]
+  },
+
+  {
+    id: 13,
+    name: "Camiseta Básica Infantil",
+    description:
+      "Camiseta básica infantil em algodão macio, confortável para o dia a dia dos pequenos. Modelagem básica e versátil, com o propósito da dDios em cada detalhe.",
+    category: "Infantil",
+    price: 29.99,
+    stock: 20,
+    badge: "Lançamento",
+    image: "/images/camiseta-basica-infantil-azul-royal.jpg",
+    images: ["/images/camiseta-basica-infantil-azul-royal.jpg"],
+    colors: ["Azul ártico", "Azul marinho", "Mescla", "Azul royal"],
+    sizes: ["2", "4", "6", "8", "10"]
+  },
+
+  {
     id: 1,
     name: "Camiseta Essential Black",
     description:
@@ -123,37 +169,6 @@ const products = [
   },
 
   {
-    id: 3,
-    name: "Jaqueta Premium",
-    description:
-      "Jaqueta moderna com acabamento premium.",
-
-    category: "Jaquetas",
-
-    price: 349.90,
-
-    oldPrice: 449.90,
-
-    installments: 10,
-
-    stock: 7,
-
-    badge: "Mais Vendido",
-
-    image: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=900",
-
-    colors: [
-      "Preto"
-    ],
-
-    sizes: [
-      "M",
-      "G",
-      "GG"
-    ]
-  },
-
-  {
     id: 4,
     name: "Calça Slim Fit",
     description:
@@ -183,39 +198,6 @@ const products = [
       "40",
       "42",
       "44"
-    ]
-  },
-
-  {
-    id: 5,
-    name: "Moletom Urban",
-    description:
-      "Moletom premium extremamente confortável.",
-
-    category: "Moletons",
-
-    price: 249.90,
-
-    oldPrice: 319.90,
-
-    installments: 8,
-
-    stock: 10,
-
-    badge: "Promoção",
-
-    image: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=900",
-
-    colors: [
-      "Cinza",
-      "Preto"
-    ],
-
-    sizes: [
-      "P",
-      "M",
-      "G",
-      "GG"
     ]
   },
 
@@ -275,39 +257,6 @@ const products = [
     colors: [
       "Branco",
       "Azul"
-    ],
-
-    sizes: [
-      "P",
-      "M",
-      "G",
-      "GG"
-    ]
-  },
-
-  {
-    id: 8,
-    name: "Polo Classic",
-    description:
-      "Polo clássica confeccionada em tecido premium.",
-
-    category: "Polos",
-
-    price: 159.90,
-
-    oldPrice: 219.90,
-
-    installments: 6,
-
-    stock: 20,
-
-    badge: "Top",
-
-    image: "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=900",
-
-    colors: [
-      "Azul",
-      "Branco"
     ],
 
     sizes: [
