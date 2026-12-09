@@ -43,6 +43,30 @@ const products = [
     images: ["/images/camiseta-basica-infantil-azul-royal.jpg"],
     colors: ["Azul ártico", "Azul marinho", "Mescla", "Azul royal"],
     sizes: ["2", "4", "6", "8", "10"]
+  },
+
+  {
+    id: 14,
+    name: "Cropped velvet natural flow",
+    description:
+      "Cropped em velvet com caimento leve e toque macio, para um look confortável e cheio de estilo. Uma peça versátil para o dia a dia, com a elegância discreta de quem veste propósito.",
+    category: "Camisetas",
+    price: 59.99,
+    stock: 20,
+    badge: "Lançamento",
+    image: "/images/cropped-velvet-natural-flow-rosa.jpg",
+    images: [
+      "/images/cropped-velvet-natural-flow-rosa.jpg",
+      "/images/cropped-velvet-natural-flow-preto.jpg",
+      "/images/cropped-velvet-natural-flow-offwhite.jpg",
+      "/images/cropped-velvet-natural-flow-marinho.jpg"
+    ],
+    colors: [
+      "Marinho",
+      "Preto",
+      "Rosa"
+    ],
+    sizes: ["P", "M", "G", "GG"]
   }
 ];
 
