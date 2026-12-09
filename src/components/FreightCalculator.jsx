@@ -136,11 +136,53 @@ export default function FreightCalculator({
       );
 
       /*
-        Frete via Sedex (Correios),
-        com valor fixo da loja.
+        Frete com valores fixos da loja.
+
+        - Retirada no local: grátis,
+          para qualquer CEP.
+        - Entrega em Barueri: valor
+          menor, só quando o CEP de
+          destino é de Barueri (064...).
+        - Sedex (Correios): para os
+          demais CEPs.
       */
 
+      const isBarueri =
+        cleanCep.startsWith("064");
+
       const shippingOptions = [
+        {
+          id: "pickup",
+
+          name: "Retirada no local",
+
+          description:
+            "Retire na loja — Rua Adoniran Barbosa, 323, Parque Imperial, Barueri/SP",
+
+          price: 0,
+
+          days: "Retire na loja",
+        },
+
+        ...(isBarueri
+          ? [
+              {
+                id: "barueri",
+
+                name:
+                  "Entrega em Barueri",
+
+                description:
+                  "Entrega local em Barueri",
+
+                price: 9.9,
+
+                days:
+                  "1 a 2 dias úteis",
+              },
+            ]
+          : []),
+
         {
           id: "sedex",
 
@@ -224,7 +266,7 @@ export default function FreightCalculator({
     lines.push(
       `• Quantidade: ${qty}`,
       `• Preço: ${formatPrice(subtotal)}`,
-      `• Frete (Sedex): ${formatPrice(
+      `• Frete (${option.name}): ${formatPrice(
         option.price
       )} — ${option.days}`,
       `• CEP de entrega: ${result.destinationCep}`,
@@ -671,9 +713,11 @@ export default function FreightCalculator({
                           font-black
                         "
                       >
-                        {formatPrice(
-                          option.price
-                        )}
+                        {option.price === 0
+                          ? "Grátis"
+                          : formatPrice(
+                              option.price
+                            )}
                       </p>
                     </div>
                   </button>
