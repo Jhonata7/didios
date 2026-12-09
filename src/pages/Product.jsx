@@ -251,7 +251,12 @@ export default function Product() {
             max={product.stock}
           />
 
-          <FreightCalculator />
+          <FreightCalculator
+            product={product}
+            selectedColor={selectedColor}
+            selectedSize={selectedSize}
+            quantity={quantity}
+          />
         </section>
       </div>
 

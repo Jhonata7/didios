@@ -4,8 +4,8 @@ export default function Hero() {
   return (
     <section className="ddios-hero" aria-label="Apresentação da Ddios">
       <picture className="ddios-hero-photo">
-        <source media="(min-width: 768px)" srcSet="/images/ddios-capa-desktop.webp" width="1672" height="941" />
-        <img src="/images/ddios-capa-apresentacao.webp"
+        <source media="(min-width: 768px)" srcSet="/images/ddios-capa-casual-desktop.webp" width="1672" height="941" />
+        <img src="/images/ddios-capa-casual-mobile.webp"
           alt="Ddios — coleção feminina, conforto e sofisticação em cada detalhe"
           width="1254" height="1254" fetchPriority="high" />
       </picture>

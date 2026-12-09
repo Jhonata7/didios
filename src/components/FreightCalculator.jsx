@@ -11,7 +11,12 @@ import {
 
 import storeConfig from "../config/storeConfig";
 
-export default function FreightCalculator() {
+export default function FreightCalculator({
+  product,
+  selectedColor,
+  selectedSize,
+  quantity = 1,
+}) {
   const [cep, setCep] = useState("");
 
   const [loading, setLoading] =
@@ -131,37 +136,18 @@ export default function FreightCalculator() {
       );
 
       /*
-        RESULTADO TEMPORÁRIO.
-
-        Estes preços NÃO são cotações
-        oficiais dos Correios.
-
-        Servem apenas para desenvolver
-        e testar a interface.
+        Frete via Sedex (Correios),
+        com valor fixo da loja.
       */
 
       const shippingOptions = [
         {
-          id: "standard",
+          id: "sedex",
 
-          name: "Entrega Econômica",
-
-          description:
-            "Opção econômica",
-
-          price: 19.9,
-
-          days:
-            "5 a 8 dias úteis",
-        },
-
-        {
-          id: "express",
-
-          name: "Entrega Expressa",
+          name: "Sedex",
 
           description:
-            "Opção mais rápida",
+            "Entrega expressa dos Correios",
 
           price: 32.9,
 
@@ -202,6 +188,82 @@ export default function FreightCalculator() {
     if (event.key === "Enter") {
       calculateFreight();
     }
+  }
+
+  function buildWhatsAppMessage() {
+    const option =
+      result.options.find(
+        (item) => item.id === selectedShipping
+      ) || result.options[0];
+
+    const unitPrice = Number(
+      product?.price || 0
+    );
+
+    const qty = Number(quantity || 1);
+
+    const subtotal = unitPrice * qty;
+
+    const total =
+      subtotal + Number(option.price || 0);
+
+    const lines = [
+      "Olá! Quero finalizar minha compra na Ddios!",
+      "",
+      `• Produto: ${product?.name || ""}`,
+    ];
+
+    if (selectedColor) {
+      lines.push(`• Cor: ${selectedColor}`);
+    }
+
+    if (selectedSize) {
+      lines.push(`• Tamanho: ${selectedSize}`);
+    }
+
+    lines.push(
+      `• Quantidade: ${qty}`,
+      `• Preço: ${formatPrice(subtotal)}`,
+      `• Frete (Sedex): ${formatPrice(
+        option.price
+      )} — ${option.days}`,
+      `• CEP de entrega: ${result.destinationCep}`,
+      `• Total: ${formatPrice(total)}`
+    );
+
+    return lines.join("\n");
+  }
+
+  function handleWhatsAppCheckout() {
+    if (
+      product?.colors?.length > 0 &&
+      !selectedColor
+    ) {
+      alert("Escolha uma cor.");
+
+      return;
+    }
+
+    if (
+      product?.sizes?.length > 0 &&
+      !selectedSize
+    ) {
+      alert("Escolha um tamanho.");
+
+      return;
+    }
+
+    const url =
+      `https://wa.me/${storeConfig.contact.whatsappInternational}` +
+      `?text=${encodeURIComponent(
+        buildWhatsAppMessage()
+      )}`;
+
+    window.open(
+      url,
+      "_blank",
+      "noopener,noreferrer"
+    );
   }
 
   return (
@@ -620,19 +682,68 @@ export default function FreightCalculator() {
             )}
           </div>
 
-          {/* AVISO TEMPORÁRIO */}
+          {/* CONTINUAR NO WHATSAPP */}
+
+          <button
+            type="button"
+            onClick={
+              handleWhatsAppCheckout
+            }
+            className="
+              w-full
+
+              bg-green-500
+              hover:bg-green-600
+              active:scale-[0.98]
+
+              text-white
+
+              rounded-2xl
+
+              px-6
+              py-4
+
+              font-black
+              text-base
+              sm:text-lg
+
+              flex
+              items-center
+              justify-center
+              gap-3
+
+              shadow-lg
+
+              transition-all
+              duration-200
+            "
+          >
+            <img
+              src="/images/whatsapp-botao.jpg"
+              alt="WhatsApp"
+              className="
+                w-8
+                h-8
+                rounded-full
+                object-cover
+                bg-white
+                flex-shrink-0
+              "
+            />
+
+            Continuar a compra no WhatsApp
+          </button>
 
           <p
             className="
               text-xs
               text-gray-400
               leading-5
+              text-center
             "
           >
-            Valores demonstrativos
-            enquanto a integração
-            oficial de frete não está
-            conectada.
+            Você finaliza o pedido no
+            WhatsApp com a Ddios.
           </p>
         </div>
       )}
